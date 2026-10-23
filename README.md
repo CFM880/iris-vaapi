@@ -140,21 +140,29 @@ Chrome versions and distribution launch arguments may differ; driver-side tracin
 VPU_VAAPI_DEBUG=1 google-chrome --enable-logging=stderr
 ```
 
-### Temporary workaround: Chrome 153 HEVC seek regression
+### Fixed upstream: Chrome 153 HEVC seek regression (resolved in Chrome 156)
 
-Chrome **153** hardware HEVC decode has a Chromium regression
-(`ExtendedVideoBitstreamValidation`; `H265Decoder::Reset()` clears `active_sps_`,
-so every seek is misdetected as a configuration change). After seeking, the
-compositor repeatedly shows stale pre-seek frames while the decoder keeps
-running. It is HEVC-specific and independent of this driver (Chrome 152 and
-H.264/VP9 are clean; 0% with the feature disabled). Until it is fixed upstream,
-launch Chrome with:
+Chrome **153** had a Chromium regression in hardware HEVC decode
+(`ExtendedVideoBitstreamValidation`; `H265Decoder::Reset()` cleared
+`active_sps_`, so every seek was misdetected as a configuration change). After
+seeking, the compositor repeatedly showed stale pre-seek frames while the
+decoder kept running (70-90% of post-seek samples). It was HEVC-specific and
+independent of this driver (Chrome 152 and H.264/VP9 were clean).
 
-```sh
-google-chrome --disable-features=ExtendedVideoBitstreamValidation
+**Chrome 156 no longer has it.** Measured on Xiaomi Pad 5 with this driver and
+Chrome `156.0.8078.47`, 4K HEVC 8-bit, no `--disable-features` workaround:
+
+```
+seeks=7  samples=445  distinct hashes=442
+stale_repeats = 0 / 445 (0.0%)
+stale_serial  = 0 / 363 (0.0%)      # VPU_FRAME_STAMP=1
 ```
 
-or stay on Chrome 152. Details, reproduction and cross-platform results:
+So the `--disable-features=ExtendedVideoBitstreamValidation` workaround is no
+longer needed; drop it from launchers. Do not conclude anything from a black
+video though: without the dma-heap udev rule (see `chromium-integration.md`)
+Chrome renders nothing at all and the harness measures constant black frames.
+History, reproduction and cross-platform results:
 [`docs/chromium-bug-m153-hevc-seek.md`](docs/chromium-bug-m153-hevc-seek.md),
 [`docs/hevc-seek-validation.md`](docs/hevc-seek-validation.md).
 

@@ -22,6 +22,7 @@
 | Chrome 153，默认（feature 开） | 约 70–90% |
 | Chrome 153，`--disable-features=ExtendedVideoBitstreamValidation` | 0–5% |
 | Chrome 152 | 0–5% |
+| **Chrome 156**（`156.0.8078.47`，无 workaround）| **0%（0/445，已修）** ✓ |
 
 ---
 

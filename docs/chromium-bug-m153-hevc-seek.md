@@ -1,5 +1,12 @@
 # [M153 regression] HEVC hardware decode: seeking repeatedly displays stale pre-seek frames
 
+> **Status: resolved.** The regression does not reproduce on Chrome
+> `156.0.8078.47` (Xiaomi Pad 5, iris-vaapi, Wayland): with
+> `benchmarks/seek_harness`, 4K HEVC 8-bit, no workaround flags,
+> `stale_repeats = 0/445` and `stale_serial = 0/363`. The
+> `--disable-features=ExtendedVideoBitstreamValidation` workaround can be
+> dropped. The report below is kept as the historical record.
+
 > Filed: https://issues.chromium.org/issues/563075803
 >
 > Ready-to-submit Chromium bug report. Primary measurement on Xiaomi Pad 5
