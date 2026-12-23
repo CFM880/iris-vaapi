@@ -209,16 +209,20 @@ vpu_vaGetImage(VADriverContextP ctx, VASurfaceID surface, int x, int y,
 		unsigned int img_chroma = img_pitch * ALIGN(img_h, 32);
 		unsigned int bytes = fourcc == VA_FOURCC_P010 ? 2 : 1;
 		unsigned int row_bytes;
+		unsigned int chroma_row_bytes;
+		unsigned int chroma_height;
 		const uint8_t *src;
 		uint8_t *d = dst;
 
-		if (x < 0 || y < 0 || (x | y | width | height) & 1 ||
+		if (x < 0 || y < 0 || (x | y) & 1 ||
 		    width > img_w || height > img_h ||
 		    (unsigned int)x > cap_w || (unsigned int)y > cap_h ||
 		    width > cap_w - (unsigned int)x ||
 		    height > cap_h - (unsigned int)y)
 			return VA_STATUS_ERROR_INVALID_PARAMETER;
 		row_bytes = width * bytes;
+		chroma_row_bytes = ALIGN(width, 2) * bytes;
+		chroma_height = (height + 1) / 2;
 		src = (const uint8_t *)mem + (unsigned int)y * pitch +
 		      (unsigned int)x * bytes;
 		for (i = 0; i < (int)height; i++)
@@ -227,9 +231,9 @@ vpu_vaGetImage(VADriverContextP ctx, VASurfaceID surface, int x, int y,
 		src = (const uint8_t *)mem + pitch * cap_h +
 		      (unsigned int)(y / 2) * pitch + (unsigned int)x * bytes;
 		d = dst + img_chroma;
-		for (i = 0; i < (int)(height / 2); i++)
+		for (i = 0; i < (int)chroma_height; i++)
 			memcpy(d + (unsigned int)i * img_pitch,
-			       src + (unsigned int)i * pitch, row_bytes);
+			       src + (unsigned int)i * pitch, chroma_row_bytes);
 	}
 	return VA_STATUS_SUCCESS;
 }
