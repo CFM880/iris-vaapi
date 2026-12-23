@@ -175,8 +175,8 @@ The upstream version is pinned, test resources are downloaded automatically, and
 environment metadata of each run are saved:
 
 ```sh
-make check-fluster       # five vectors, three paths, serial smoke test
-make check-fluster-full  # four complete upstream test suites
+make check-fluster       # six vectors, three paths, serial smoke test
+make check-fluster-full  # five complete upstream test suites
 ```
 
 See the [Fluster testing guide](docs/fluster.md) for usage and the performance statistics scope, and

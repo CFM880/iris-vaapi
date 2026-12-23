@@ -156,8 +156,8 @@ FFmpeg 软件、V4L2 M2M 与 VA-API 三条路径的输出 MD5 和端到端耗时
 固定上游版本，自动下载测试资源，保存每次运行的日志和环境元数据：
 
 ```sh
-make check-fluster       # 五个向量、三条路径，串行冒烟测试
-make check-fluster-full  # 四套完整上游测试集
+make check-fluster       # 六个向量、三条路径，串行冒烟测试
+make check-fluster-full  # 五套完整上游测试集
 ```
 
 使用方法与性能统计边界见 [Fluster 测试指南](docs/fluster.md)，

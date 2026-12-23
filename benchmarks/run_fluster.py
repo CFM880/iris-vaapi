@@ -18,6 +18,7 @@ VECTORS = {
     "h.265/JCT-VC-HEVC_V1": ["AMP_A_Samsung_7", "DBLK_A_MAIN10_VIXS_4"],
     "vp9/VP9-TEST-VECTORS": ["vp90-2-00-quantizer-00.webm"],
     "vp9/VP9-TEST-VECTORS-HIGH": ["vp92-2-20-10bit-yuv420.webm"],
+    "vp8/VP8-TEST-VECTORS": ["vp80-00-comprehensive-001"],
 }
 SUFFIXES = {"software": "", "v4l2": "-v4l2m2m", "vaapi": "-VAAPI"}
 EXTENDED_VECTORS = {

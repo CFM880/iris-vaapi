@@ -8,7 +8,7 @@
 
 需要 Python 3、Git、带 VA-API 和 V4L2 M2M 解码器的 FFmpeg，以及本项目支持的
 Iris 内核、固件和设备访问权限。首次运行需要网络，自动下载固定版 Fluster
-与五个测试向量；后续若本地存在缓存则默认复用，或用 `--force-download` 强制重下。
+与六个测试向量；后续若本地存在缓存则默认复用，或用 `--force-download` 强制重下。
 
 ```sh
 make check-fluster
@@ -18,12 +18,13 @@ make check-fluster
 
 | 路径 | Fluster 后端 | 测试对象 |
 |---|---|---|
-| 软件 | FFmpeg-H.264 / FFmpeg-H.265 / FFmpeg-VP9 | 同一环境下的软件对照 |
+| 软件 | FFmpeg-H.264 / FFmpeg-H.265 / FFmpeg-VP9 / FFmpeg-VP8 | 同一环境下的软件对照 |
 | V4L2 | 上述名称加 -v4l2m2m | FFmpeg → V4L2 stateful → Iris |
 | VA-API | 上述名称加 -VAAPI | FFmpeg → vpu-vaapi → V4L2 stateful → Iris |
 
-默认冒烟覆盖 H.264 Baseline、HEVC Main/Main10、VP9 Profile 0/2，各一个向量。
-总共 15 次解码；这是接入和快速回归检查，不代表完整符合性认证。
+默认冒烟覆盖 H.264 Baseline、HEVC Main/Main10、VP9 Profile 0/2、
+VP8 Version 0.3，各一个向量。总共 18 次解码；这是接入和快速回归检查，
+不代表完整符合性认证。
 
 `make check` 仍是无需硬件的参数/平台测试。Fluster 不自动重载内核模块。
 测试时应关闭其他使用 VPU 的应用，避免资源竞争影响结果。
@@ -31,7 +32,7 @@ make check-fluster
 ## 完整套件和复查
 
 ```sh
-# 下载并运行四套完整上游测试集，可能需要较多时间和下载空间。
+# 下载并运行五套完整上游测试集，可能需要较多时间和下载空间。
 make check-fluster-full
 
 # 使用已存在、版本匹配且 tracked 文件无修改的 Fluster checkout。
@@ -50,8 +51,8 @@ make check-fluster FLUSTER_ARGS='--force-download'
 python3 benchmarks/run_fluster.py --suite smoke --output-dir /tmp/iris-conformance
 ```
 
-完整套件为 JVT-AVC_V1、JCT-VC-HEVC_V1、VP9-TEST-VECTORS 和
-VP9-TEST-VECTORS-HIGH。不自动过滤向量或将失败改为预期通过；其中可能包含硬件
+完整套件为 JVT-AVC_V1、JCT-VC-HEVC_V1、VP8-TEST-VECTORS、
+VP9-TEST-VECTORS 和 VP9-TEST-VECTORS-HIGH。不自动过滤向量或将失败改为预期通过；其中可能包含硬件
 不支持的格式。分析报告时应区分能力范围外、前端限制、解码错误、MD5 不一致、
 超时和测试环境问题。特别是 4:2:2、4:4:4、12-bit，以及交错等编码工具，不能
 仅凭 codec 名称就假定支持。
