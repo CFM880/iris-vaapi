@@ -12,7 +12,7 @@ static void test_registry(void)
 	enum vpu_codec_id id;
 	enum vpu_pixel_format format;
 
-	assert(vpu_codec_profile_count() == 7);
+	assert(vpu_codec_profile_count() == 8);
 	assert(vpu_codec_profile_info(VAProfileH264High, &id, &format,
 				       NULL) == 0);
 	assert(id == VPU_CODEC_H264 && format == VPU_PIXEL_FORMAT_NV12);
@@ -22,6 +22,8 @@ static void test_registry(void)
 	assert(vpu_codec_profile_info(VAProfileVP9Profile2, &id, &format,
 				       NULL) == 0);
 	assert(id == VPU_CODEC_VP9 && format == VPU_PIXEL_FORMAT_P010);
+	assert(vpu_codec_profile_info(VAProfileVP8Version0_3, &id, &format, NULL) == 0);
+	assert(id == VPU_CODEC_VP8 && format == VPU_PIXEL_FORMAT_NV12);
 	assert(vpu_codec_profile_info(VAProfileNone, NULL, NULL, NULL) ==
 	       -ENOTSUP);
 }
@@ -46,6 +48,27 @@ static void test_vp9(void)
 	assert(vpu_codec_build_release_access_unit(codec, release,
 						    &release_size) == 0);
 	assert(release_size == 1);
+	vpu_codec_finish_picture(codec);
+	vpu_codec_destroy(codec);
+}
+
+
+static void test_vp8_passthrough(void)
+{
+	static const uint8_t key_frame[] = { 0x10, 0x00, 0x00, 0x9d, 0x01,
+					     0x2a, 0x40, 0x01, 0xf0, 0x00 };
+	struct vpu_codec_access_unit unit;
+	struct vpu_codec *codec = vpu_codec_create(VAProfileVP8Version0_3,
+						 320, 240);
+
+	assert(codec);
+	vpu_codec_begin_picture(codec);
+	assert(vpu_codec_render(codec, VASliceDataBufferType, key_frame,
+				 sizeof(key_frame), 1) == 0);
+	assert(vpu_codec_build_access_unit(codec, &unit) == 0);
+	assert(unit.size == sizeof(key_frame));
+	assert(!memcmp(unit.data, key_frame, sizeof(key_frame)));
+	assert(unit.random_access);
 	vpu_codec_finish_picture(codec);
 	vpu_codec_destroy(codec);
 }
@@ -121,6 +144,7 @@ int main(void)
 {
 	test_registry();
 	test_vp9();
+	test_vp8_passthrough();
 	test_h264_dispatch();
 	test_hevc_access_unit();
 	puts("codec abstraction: ok");

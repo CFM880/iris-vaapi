@@ -64,7 +64,7 @@ static struct vpu_platform *create_platform(const struct vpu_platform_ops *ops,
 		return NULL;
 	}
 	platform->ops = ops;
-	for (int codec = VPU_CODEC_H264; codec <= VPU_CODEC_VP9; codec++) {
+	for (int codec = VPU_CODEC_H264; codec <= VPU_CODEC_VP8; codec++) {
 		platform->support[codec][0] = ops->supports(platform->device, codec,
 			VPU_PIXEL_FORMAT_NV12) != 0;
 		platform->support[codec][1] = ops->supports(platform->device, codec,
@@ -77,7 +77,7 @@ static int platform_has_capability(const struct vpu_platform *platform)
 {
 	int codec;
 
-	for (codec = VPU_CODEC_H264; codec <= VPU_CODEC_VP9; codec++)
+	for (codec = VPU_CODEC_H264; codec <= VPU_CODEC_VP8; codec++)
 		if (platform->support[codec][0] || platform->support[codec][1])
 			return 1;
 	return 0;
@@ -156,7 +156,7 @@ int vpu_platform_supports(const struct vpu_platform *platform,
 {
 	unsigned int format_index;
 
-	if (!platform || codec < VPU_CODEC_H264 || codec > VPU_CODEC_VP9)
+	if (!platform || codec < VPU_CODEC_H264 || codec > VPU_CODEC_VP8)
 		return 0;
 	if (format == VPU_PIXEL_FORMAT_NV12)
 		format_index = 0;

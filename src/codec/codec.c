@@ -16,6 +16,7 @@ static const struct vpu_codec_ops *const codecs[] = {
 	&vpu_h264_codec_ops,
 	&vpu_hevc_codec_ops,
 	&vpu_vp9_codec_ops,
+	&vpu_vp8_codec_ops,
 };
 
 static const VAProfile codec_profiles[] = {
@@ -26,6 +27,7 @@ static const VAProfile codec_profiles[] = {
 	VAProfileHEVCMain10,
 	VAProfileVP9Profile0,
 	VAProfileVP9Profile2,
+	VAProfileVP8Version0_3,
 };
 
 static const struct vpu_codec_ops *find_codec(VAProfile profile)

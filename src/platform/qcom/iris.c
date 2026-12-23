@@ -21,6 +21,8 @@ static unsigned int v4l2_codec_format(enum vpu_codec_id codec)
 		return V4L2_PIX_FMT_HEVC;
 	case VPU_CODEC_VP9:
 		return V4L2_PIX_FMT_VP9;
+	case VPU_CODEC_VP8:
+		return V4L2_PIX_FMT_VP8;
 	case VPU_CODEC_H264:
 	default:
 		return V4L2_PIX_FMT_H264;
@@ -82,7 +84,7 @@ static char *qcom_iris_discover_device(void)
 			continue;
 		/* Compressed OUTPUT + raw CAPTURE distinguishes the decoder
 		 * from the Iris encoder, which shares the same driver name. */
-		for (int codec = VPU_CODEC_H264; codec <= VPU_CODEC_VP9; codec++) {
+		for (int codec = VPU_CODEC_H264; codec <= VPU_CODEC_VP8; codec++) {
 			if (qcom_iris_supports(devices.gl_pathv[i], codec, VPU_PIXEL_FORMAT_NV12) ||
 			    qcom_iris_supports(devices.gl_pathv[i], codec, VPU_PIXEL_FORMAT_P010)) {
 				device = strdup(devices.gl_pathv[i]);
