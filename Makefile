@@ -21,7 +21,8 @@ CODEC_CORE_OBJ = $(BUILD)/codec.o
 H264_CODEC_OBJ = $(BUILD)/h264_codec.o
 HEVC_CODEC_OBJ = $(BUILD)/hevc_codec.o
 VP9_CODEC_OBJ = $(BUILD)/vp9_codec.o
-CODEC_OBJS = $(CODEC_CORE_OBJ) $(H264_CODEC_OBJ) $(HEVC_CODEC_OBJ) $(VP9_CODEC_OBJ)
+VP8_CODEC_OBJ = $(BUILD)/vp8_codec.o
+CODEC_OBJS = $(CODEC_CORE_OBJ) $(H264_CODEC_OBJ) $(HEVC_CODEC_OBJ) $(VP9_CODEC_OBJ) $(VP8_CODEC_OBJ)
 H264_OBJ = $(BUILD)/h264_params.o
 HEVC_OBJ = $(BUILD)/hevc_params.o
 HEVC_REWRITE_OBJ = $(BUILD)/hevc_slice_rewrite.o
@@ -145,6 +146,10 @@ $(HEVC_CODEC_OBJ): src/codec/hevc/hevc_codec.c src/codec/codec.h src/codec/codec
 $(VP9_CODEC_OBJ): src/codec/vp9/vp9_codec.c src/codec/codec.h src/codec/codec_internal.h
 	@mkdir -p $(BUILD)
 	$(CC) $(CFLAGS) -g -fPIC $(CPPFLAGS) -Isrc -c -o $@ src/codec/vp9/vp9_codec.c
+
+$(VP8_CODEC_OBJ): src/codec/vp8/vp8_codec.c src/codec/codec.h src/codec/codec_internal.h
+	@mkdir -p $(BUILD)
+	$(CC) $(CFLAGS) -g -fPIC $(CPPFLAGS) -Isrc -c -o $@ src/codec/vp8/vp8_codec.c
 
 $(VK_COPY_OBJ): src/vk_copy.c src/vk_copy.h
 	@mkdir -p $(BUILD)

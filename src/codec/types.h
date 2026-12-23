@@ -10,6 +10,7 @@ enum vpu_codec_id {
 	VPU_CODEC_H264,
 	VPU_CODEC_HEVC,
 	VPU_CODEC_VP9,
+	VPU_CODEC_VP8,
 };
 
 /* Standard linear image FOURCC values, independent of any platform API. */
