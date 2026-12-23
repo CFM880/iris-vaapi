@@ -966,7 +966,8 @@ vpu_decode_sync_impl(struct vpu_decode_ctx *ctx, VASurfaceID id)
 	 * inter picture when ensure_decoder reopens the session.
 	 */
 	if (!ctx->eos_sent &&
-	    (ctx->codec == VPU_CODEC_H264 || ctx->codec == VPU_CODEC_HEVC))
+	    (ctx->codec == VPU_CODEC_H264 || ctx->codec == VPU_CODEC_HEVC ||
+	     ctx->codec == VPU_CODEC_VP8))
 		return wait_surface_ready(ctx, id, 100);
 
 	/* Release the held VP9 picture without ending its reference lifetime.
